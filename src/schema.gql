@@ -1,0 +1,98 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Category {
+  description: String!
+  id: Int!
+  name: String!
+  owner: Category!
+  products: [Product!]
+}
+
+input CreateCategoryInput {
+  description: String!
+  name: String!
+}
+
+input CreateProductInput {
+  category_id: Float!
+  color: String!
+  name: Int!
+  price: Float!
+  quantity: Int!
+  salesman_id: Float!
+}
+
+input CreateSalesmanInput {
+  address: String!
+  email: String!
+  full_name: String!
+  phone: String!
+  username: String!
+}
+
+type Mutation {
+  createCategory(createCategoryInput: CreateCategoryInput!): Category!
+  createProduct(createProductInput: CreateProductInput!): Product!
+  createSalesman(createSalesmanInput: CreateSalesmanInput!): Salesman!
+  removeCategory(id: Int!): Category!
+  removeProduct(id: Int!): Product!
+  removeSalesman(id: Int!): Salesman!
+  updateCategory(id: Int!, updateCategoryInput: UpdateCategoryInput!): Category!
+  updateProduct(id: Int!, updateProductInput: UpdateProductInput!): Product!
+  updateSalesman(id: Int!, updateSalesmanInput: UpdateSalesmanInput!): Salesman!
+}
+
+type Product {
+  categories: Category!
+  category_id: Int!
+  color: String!
+  id: Int!
+  name: String!
+  price: Float!
+  quantity: Int!
+  salesman_id: Int!
+  salesmans: Salesman!
+}
+
+type Query {
+  categories: [Category!]!
+  category(id: Int!): Category!
+  product(id: Int!): Product!
+  products: [Product!]!
+  salesman(id: Int!): Salesman!
+  salesmans: [Salesman!]!
+}
+
+type Salesman {
+  address: String!
+  email: String!
+  full_name: String!
+  id: Int!
+  phone: String!
+  products: [Product!]!
+  username: String!
+}
+
+input UpdateCategoryInput {
+  description: String
+  name: String
+}
+
+input UpdateProductInput {
+  category_id: Float
+  color: String
+  name: Int
+  price: Float
+  quantity: Int
+  salesman_id: Float
+}
+
+input UpdateSalesmanInput {
+  address: String
+  email: String
+  full_name: String
+  phone: String
+  username: String
+}
